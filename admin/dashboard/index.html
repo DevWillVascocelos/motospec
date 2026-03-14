@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - MotoInfo</title>
+    <!-- Google Fonts - Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../../css/admin-dashboard.css">
+</head>
+<body>
+    <!-- Header do Dashboard -->
+    <header class="dashboard-header">
+        <div class="header-container">
+            <div class="header-left">
+                <h1>PAINEL ADMINISTRATIVO</h1>
+            </div>
+            <div class="header-right">
+                <button class="header-btn home" onclick="window.location.href='index.html'">HOME</button>
+                <button class="header-btn" onclick="window.location.href='login-admin.html'">SAIR</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="dashboard-container">
+        <aside class="dashboard-sidebar">
+            <ul class="sidebar-menu">
+                <li class="active" onclick="showSection('marcas')">MARCAS</li>
+                <li onclick="showSection('cadastrados')">MODELOS CADASTRADOS</li>
+                <li onclick="showSection('cadastrar')">CADASTRAR NOVO MODELO</li>
+                <li onclick="showSection('excluir')">EXCLUIR MODELOS</li>
+            </ul>
+        </aside>
+
+        <main class="dashboard-content">
+            <!-- Seção Marcas -->
+            <div id="marcas" class="content-section">
+                <div class="content-header">
+                    <h2>MARCAS</h2>
+                </div>
+                
+                <!-- Lista de Marcas Cadastradas -->
+                <div class="brands-list">
+                    <div class="brand-card">
+                        <span>Triumph</span>
+                        <span class="remove-brand" onclick="removeBrand('Triumph')">×</span>
+                    </div>
+                    <div class="brand-card">
+                        <span>Yamaha</span>
+                        <span class="remove-brand" onclick="removeBrand('Yamaha')">×</span>
+                    </div>
+                    <div class="brand-card">
+                        <span>Honda</span>
+                        <span class="remove-brand" onclick="removeBrand('Honda')">×</span>
+                    </div>
+                    <div class="brand-card">
+                        <span>BMW</span>
+                        <span class="remove-brand" onclick="removeBrand('BMW')">×</span>
+                    </div>
+                    <div class="brand-card">
+                        <span>Kawasaki</span>
+                        <span class="remove-brand" onclick="removeBrand('Kawasaki')">×</span>
+                    </div>
+                    <div class="brand-card">
+                        <span>Suzuki</span>
+                        <span class="remove-brand" onclick="removeBrand('Suzuki')">×</span>
+                    </div>
+                </div>
+
+                <!-- Formulário Cadastrar Marca -->
+                <div class="form-section">
+                    <h3 style="color: #333; margin-bottom: 1rem;">CADASTRAR NOVA MARCA</h3>
+                    <div style="display: flex; gap: 1rem; align-items: flex-end;">
+                        <div class="form-group" style="flex: 1;">
+                            <label>NOME DA MARCA</label>
+                            <input type="text" id="novaMarca" placeholder="Ex: Ducati">
+                        </div>
+                        <button class="btn-cadastrar small" onclick="cadastrarMarca()">CADASTRAR</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Seção Modelos Cadastrados -->
+            <div id="cadastrados" class="content-section" style="display: none;">
+                <div class="content-header">
+                    <h2>MODELOS CADASTRADOS</h2>
+                </div>
+                <table class="models-table">
+                    <thead>
+                        <tr>
+                            <th>Imagem</th>
+                            <th>Modelo</th>
+                            <th>Marca</th>
+                            <th>Cilindrada</th>
+                            <th>Potência</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><div class="model-image-thumb" style="background-image: url('https://www.triumphmotorcycles.com/sites/default/files/motorcycles/bike-360x225/tiger-900-rally-pro-eu-my24-360x235.png')"></div></td>
+                            <td><strong>Tiger 900 Rally Pro</strong></td>
+                            <td>Triumph</td>
+                            <td>888 cc</td>
+                            <td>108 cv</td>
+                            <td>
+                                <button class="action-btn edit">EDITAR</button>
+                                <button class="action-btn delete">EXCLUIR</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><div class="model-image-thumb"></div></td>
+                            <td><strong>Street Triple RS</strong></td>
+                            <td>Triumph</td>
+                            <td>765 cc</td>
+                            <td>123 cv</td>
+                            <td>
+                                <button class="action-btn edit">EDITAR</button>
+                                <button class="action-btn delete">EXCLUIR</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Seção Cadastrar Novo Modelo -->
+            <div id="cadastrar" class="content-section" style="display: none;">
+                <div class="content-header">
+                    <h2>CADASTRAR NOVO MODELO</h2>
+                </div>
+                
+                <div class="form-section">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>MARCA</label>
+                            <select id="selectMarca">
+                                <option value="">Selecione a marca</option>
+                                <option value="Triumph" selected>Triumph</option>
+                                <option value="Yamaha">Yamaha</option>
+                                <option value="Honda">Honda</option>
+                                <option value="BMW">BMW</option>
+                                <option value="Kawasaki">Kawasaki</option>
+                                <option value="Suzuki">Suzuki</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>NOME DO MODELO</label>
+                            <input type="text" id="nomeModelo" placeholder="Ex: Tiger 900 Rally Pro" value="Tiger 900 Rally Pro">
+                        </div>
+                    </div>
+
+                    <!-- Link da Imagem -->
+                    <div class="form-group">
+                        <label>LINK DA IMAGEM DO MODELO</label>
+                        <input type="url" id="linkImagem" placeholder="https://exemplo.com/imagem.jpg" value="https://www.triumphmotorcycles.com/sites/default/files/motorcycles/bike-360x225/tiger-900-rally-pro-eu-my24-360x235.png">
+                    </div>
+                    <div class="image-preview" id="imagePreview" style="background-image: url('https://www.triumphmotorcycles.com/sites/default/files/motorcycles/bike-360x225/tiger-900-rally-pro-eu-my24-360x235.png'); background-size: cover;">
+                    </div>
+                    <div class="form-group">
+                        <label>LINK DA IMAGEM DO MODELO 2</label>
+                        <input type="url" id="linkImagem" placeholder="https://exemplo.com/imagem.jpg" value="https://www.triumphmotorcycles.com/sites/default/files/motorcycles/bike-360x225/tiger-900-rally-pro-eu-my24-360x235.png">
+                    </div>
+                    <div class="image-preview" id="imagePreview" style="background-image: url('https://www.triumphmotorcycles.com/sites/default/files/motorcycles/bike-360x225/tiger-900-rally-pro-eu-my24-360x235.png'); background-size: cover;">
+                    </div>
+
+                    <!-- MOTOR E TRANSMISSÃO -->
+                    <div class="specs-editor">
+                        <h3>⚙️ MOTOR E TRANSMISSÃO</h3>
+                        <table class="specs-table-editor">
+                            <tr><th>Especificação</th><th>Detalhes</th></tr>
+                            <tr><td>Tipo</td><td><input type="text" value="3 cilindros em linha, DOHC, 12 válvulas, refrigeração líquida"></td></tr>
+                            <tr><td>Cilindrada</td><td><input type="text" value="888 cc"></td></tr>
+                            <tr><td>Diâmetro x Curso</td><td><input type="text" value="78,0 mm x 61,9 mm"></td></tr>
+                            <tr><td>Taxa de compressão</td><td><input type="text" value="13,0:1"></td></tr>
+                            <tr><td>Potência máxima</td><td><input type="text" value="108 cv (79,5 kW) a 9.500 rpm"></td></tr>
+                            <tr><td>Torque máximo</td><td><input type="text" value="90 Nm a 6.850 rpm"></td></tr>
+                            <tr><td>Alimentação</td><td><input type="text" value="Injeção eletrônica multiponto sequencial com acelerador eletrônico"></td></tr>
+                            <tr><td>Escape</td><td><input type="text" value="Coletor em aço inoxidável 3 em 1, silenciador lateral em aço inoxidável"></td></tr>
+                            <tr><td>Embreagem</td><td><input type="text" value="Multidisco em banho de óleo, assistida e deslizante"></td></tr>
+                            <tr><td>Câmbio</td><td><input type="text" value="6 velocidades"></td></tr>
+                            <tr><td>Transmissão final</td><td><input type="text" value="Corrente O-ring"></td></tr>
+                        </table>
+                    </div>
+
+                    <!-- PARTE CICLO -->
+                    <div class="specs-editor">
+                        <h3>🛞 PARTE CICLO</h3>
+                        <table class="specs-table-editor">
+                            <tr><th>Especificação</th><th>GT / GT Pro</th><th>Rally Pro</th></tr>
+                            <tr><td>Chassi</td><td colspan="2"><input type="text" value="Estrutura multitubular de aço com subchassi aparafusado em alumínio"></td></tr>
+                            <tr><td>Suspensão dianteira</td><td><input type="text" value="Garfo invertido Marzocchi 45 mm, curso 180 mm"></td><td><input type="text" value="Garfo invertido Showa 45 mm, curso 240 mm"></td></tr>
+                            <tr><td>Suspensão traseira</td><td><input type="text" value="Monoamortecedor Marzocchi, curso 170 mm"></td><td><input type="text" value="Monoamortecedor Showa, curso 230 mm"></td></tr>
+                            <tr><td>Freio dianteiro</td><td colspan="2"><input type="text" value="Duplo disco flutuante de 320 mm, pinças Brembo Stylema monobloco"></td></tr>
+                            <tr><td>Freio traseiro</td><td colspan="2"><input type="text" value="Disco único de 255 mm, pinça deslizante de 1 pistão"></td></tr>
+                            <tr><td>Rodas</td><td><input type="text" value="Liga fundida: 19/17"></td><td><input type="text" value="Raíadas tubeless: 21/17"></td></tr>
+                            <tr><td>Pneus</td><td><input type="text" value="Metzeler Tourance Next"></td><td><input type="text" value="Bridgestone Battlax Adventure"></td></tr>
+                        </table>
+                    </div>
+
+                    <!-- DIMENSÕES E PESO -->
+                    <div class="specs-editor">
+                        <h3>📏 DIMENSÕES E PESO</h3>
+                        <table class="specs-table-editor">
+                            <tr><th>Especificação</th><th>GT / GT Pro</th><th>Rally Pro</th></tr>
+                            <tr><td>Comprimento total</td><td><input type="text" value="2.305 mm"></td><td><input type="text" value="-"></td></tr>
+                            <tr><td>Largura</td><td><input type="text" value="930 mm"></td><td><input type="text" value="935 mm"></td></tr>
+                            <tr><td>Altura</td><td><input type="text" value="1.410 - 1.460 mm"></td><td><input type="text" value="1.452 - 1.502 mm"></td></tr>
+                            <tr><td>Altura do assento</td><td><input type="text" value="820 - 840 mm"></td><td><input type="text" value="860 - 880 mm"></td></tr>
+                            <tr><td>Distância entre eixos</td><td><input type="text" value="1.556 mm"></td><td><input type="text" value="1.551 mm"></td></tr>
+                            <tr><td>Capacidade do tanque</td><td colspan="2"><input type="text" value="20 litros"></td></tr>
+                            <tr><td>Peso</td><td><input type="text" value="222 kg"></td><td><input type="text" value="228 kg"></td></tr>
+                        </table>
+                    </div>
+
+                    <!-- CONSUMO E DESEMPENHO -->
+                    <div class="specs-editor">
+                        <h3>⚡ CONSUMO E DESEMPENHO</h3>
+                        <table class="specs-table-editor">
+                            <tr><th>Especificação</th><th>Detalhes</th></tr>
+                            <tr><td>Consumo médio</td><td><input type="text" value="4,7 L/100 km"></td></tr>
+                            <tr><td>Autonomia aproximada</td><td><input type="text" value="~425 km"></td></tr>
+                            <tr><td>Emissões de CO₂</td><td><input type="text" value="108 g/km"></td></tr>
+                        </table>
+                    </div>
+
+                    <!-- OUTRAS CARACTERÍSTICAS -->
+                    <div class="specs-editor">
+                        <h3>🎯 OUTRAS CARACTERÍSTICAS</h3>
+                        <table class="specs-table-editor">
+                            <tr><th>Especificação</th><th>Detalhes</th></tr>
+                            <tr><td>Painel</td><td><input type="text" value="TFT colorido de 7&quot; com conectividade My Triumph"></td></tr>
+                            <tr><td>Iluminação</td><td><input type="text" value="Full-LED"></td></tr>
+                            <tr><td>Modos de pilotagem</td><td><input type="text" value="GT Pro: 5 modos / Rally Pro: 6 modos"></td></tr>
+                            <tr><td>Conforto</td><td><input type="text" value="Punhos aquecidos, assento aquecido (GT Pro/Rally Pro)"></td></tr>
+                        </table>
+                    </div>
+
+                    <!-- CURIOSIDADES -->
+                    <div class="specs-editor">
+                        <h3>💡 CURIOSIDADES</h3>
+                        <table class="specs-table-editor">
+                            <tr><td colspan="2"><input type="text" value="Versões disponíveis: GT/GT Pro (asfalto) e Rally Pro (off-road)" style="width: 100%;"></td></tr>
+                            <tr><td colspan="2"><input type="text" value="Preços aproximados: GT Pro a partir de R$ 81.690,00 | Rally Pro a partir de R$ 85.690,00" style="width: 100%;"></td></tr>
+                        </table>
+                    </div>
+
+                    <button class="btn-cadastrar" onclick="cadastrarModelo()">CADASTRAR MODELO</button>
+                </div>
+            </div>
+
+            <!-- Seção Excluir Modelos -->
+            <div id="excluir" class="content-section" style="display: none;">
+                <div class="content-header">
+                    <h2>EXCLUIR MODELOS</h2>
+                </div>
+                <table class="models-table">
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox" id="selectAll"></th>
+                            <th>Imagem</th>
+                            <th>Modelo</th>
+                            <th>Marca</th>
+                            <th>Cilindrada</th>
+                            <th>Ação</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><input type="checkbox" class="modelCheckbox"></td>
+                            <td><div class="model-image-thumb" style="background-image: url('https://www.triumphmotorcycles.com/sites/default/files/motorcycles/bike-360x225/tiger-900-rally-pro-eu-my24-360x235.png')"></div></td>
+                            <td>Tiger 900 Rally Pro</td>
+                            <td>Triumph</td>
+                            <td>888 cc</td>
+                            <td><button class="action-btn delete">EXCLUIR</button></td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox" class="modelCheckbox"></td>
+                            <td><div class="model-image-thumb"></div></td>
+                            <td>Street Triple RS</td>
+                            <td>Triumph</td>
+                            <td>765 cc</td>
+                            <td><button class="action-btn delete">EXCLUIR</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <button class="btn-cadastrar" style="background-color: #4a5568; margin-top: 2rem;" onclick="excluirSelecionados()">EXCLUIR SELECIONADOS</button>
+            </div>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <img src="../../imgs/logo.svg" alt="Logo" class="footer-logo">
+        </div>
+    </footer>
+
+    <script>
+        function showSection(sectionId) {
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            document.getElementById(sectionId).style.display = 'block';
+            
+            document.querySelectorAll('.sidebar-menu li').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            event.currentTarget.classList.add('active');
+        }
+
+        // Preview da imagem
+        document.getElementById('linkImagem')?.addEventListener('input', function(e) {
+            const preview = document.getElementById('imagePreview');
+            if (e.target.value) {
+                preview.style.backgroundImage = `url('${e.target.value}')`;
+            } else {
+                preview.style.backgroundImage = 'none';
+                preview.innerHTML = 'Pré-visualização da imagem';
+            }
+        });
+
+        // Funções de exemplo
+        function cadastrarMarca() {
+            const novaMarca = document.getElementById('novaMarca').value;
+            if (novaMarca) {
+                alert(`Marca "${novaMarca}" cadastrada com sucesso!`);
+                document.getElementById('novaMarca').value = '';
+            } else {
+                alert('Digite o nome da marca');
+            }
+        }
+
+        function removeBrand(marca) {
+            if (confirm(`Remover marca "${marca}"?`)) {
+                alert(`Marca "${marca}" removida!`);
+            }
+        }
+
+        function cadastrarModelo() {
+            const marca = document.getElementById('selectMarca').value;
+            const modelo = document.getElementById('nomeModelo').value;
+            const imagem = document.getElementById('linkImagem').value;
+            
+            if (marca && modelo && imagem) {
+                alert(`Modelo "${modelo}" da marca "${marca}" cadastrado com sucesso!`);
+            } else {
+                alert('Preencha todos os campos obrigatórios (marca, modelo e imagem)');
+            }
+        }
+
+        function excluirSelecionados() {
+            const checkboxes = document.querySelectorAll('.modelCheckbox:checked');
+            if (checkboxes.length > 0) {
+                alert(`${checkboxes.length} modelo(s) selecionado(s) para exclusão!`);
+            } else {
+                alert('Selecione pelo menos um modelo para excluir');
+            }
+        }
+
+        document.getElementById('selectAll')?.addEventListener('change', function(e) {
+            document.querySelectorAll('.modelCheckbox').forEach(checkbox => {
+                checkbox.checked = e.target.checked;
+            });
+        });
+    </script>
+</body>
+</html>

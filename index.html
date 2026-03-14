@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Motospec</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header com menu -->
+    <header class="header">
+        <div class="header-container">
+            <button class="btn-admin">Admin</button>
+        </div>
+    </header>
+
+    <!-- Container principal -->
+    <main class="main-container">
+        <div class="grid-layout">
+            <!-- Coluna 1: Pesquisa e Marcas -->
+            <div class="search-column">
+                <!-- Caixa de pesquisa cinza -->
+                <div class="gray-box search-wrapper">
+                    <div class="search-box">
+                        <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M15.5 14H14.71L14.43 13.73C15.41 12.59 16 11.11 16 9.5C16 5.91 13.09 3 9.5 3C5.91 3 3 5.91 3 9.5C3 13.09 5.91 16 9.5 16C11.11 16 12.59 15.41 13.73 14.43L14 14.71V15.5L19 20.49L20.49 19L15.5 14ZM9.5 14C7.01 14 5 11.99 5 9.5C5 7.01 7.01 5 9.5 5C11.99 5 14 7.01 14 9.5C14 11.99 11.99 14 9.5 14Z" fill="black"/>
+                        </svg>
+                        <input type="text" placeholder="Pesquisar modelo">
+                    </div>
+                </div>
+
+                <!-- Seção Marcas -->
+                <div class="brands-section">
+                    <h2 class="brands-title">MARCAS</h2>
+                    <div class="brands-row">
+                        <div class="brand-box">
+                            <img src="imgs/triumph.png" alt="Triumph" class="brand-logo">
+                        </div>
+                        <div class="brand-box">
+                            <img src="imgs/yamaha.png" alt="Yamaha" class="brand-logo">
+                        </div>
+                        <div class="brand-box">
+                            <img src="imgs/honda.png" alt="Honda" class="brand-logo">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Coluna 2: Especificações e ficha técnica -->
+            <div class="spec-column">
+                <div class="spec-header">
+                    <div class="spec-gray-box">
+                        <h1>ESPECIFICAÇÕES</h1>
+                    </div>
+                </div>
+                
+                <!-- Modelo pesquisado -->
+                <div class="model-info">
+                    <span class="model-label">Modelo Pesquisado:</span>
+                    <span class="model-name">Tiger 900 Rally Pro</span>
+                </div>
+                
+                <div class="tech-sheet">
+                    <!-- MOTOR E TRANSMISSÃO -->
+                    <h3>⚙️ MOTOR E TRANSMISSÃO</h3>
+                    <table class="specs-table">
+                        <tr><th>Especificação</th><th>Detalhes</th></tr>
+                        <tr><td>Tipo</td><td>3 cilindros em linha, DOHC, 12 válvulas, refrigeração líquida</td></tr>
+                        <tr><td>Cilindrada</td><td>888 cc</td></tr>
+                        <tr><td>Diâmetro x Curso</td><td>78,0 mm x 61,9 mm</td></tr>
+                        <tr><td>Taxa de compressão</td><td>13,0:1</td></tr>
+                        <tr><td>Potência máxima</td><td>108 cv (79,5 kW) a 9.500 rpm</td></tr>
+                        <tr><td>Torque máximo</td><td>90 Nm a 6.850 rpm</td></tr>
+                        <tr><td>Alimentação</td><td>Injeção eletrônica multiponto sequencial com acelerador eletrônico</td></tr>
+                        <tr><td>Escape</td><td>Coletor em aço inoxidável 3 em 1, silenciador lateral em aço inoxidável</td></tr>
+                        <tr><td>Embreagem</td><td>Multidisco em banho de óleo, assistida e deslizante</td></tr>
+                        <tr><td>Câmbio</td><td>6 velocidades</td></tr>
+                        <tr><td>Transmissão final</td><td>Corrente O-ring</td></tr>
+                    </table>
+
+                    <!-- PARTE CICLO -->
+                    <h3>🛞 PARTE CICLO</h3>
+                    <table class="specs-table">
+                        <tr><th>Especificação</th><th>GT / GT Pro</th><th>Rally Pro</th></tr>
+                        <tr><td>Chassi</td><td colspan="2">Estrutura multitubular de aço com subchassi aparafusado em alumínio</td></tr>
+                        <tr><td>Suspensão dianteira</td><td>Garfo invertido Marzocchi 45 mm, curso 180 mm</td><td>Garfo invertido Showa 45 mm, curso 240 mm</td></tr>
+                        <tr><td>Suspensão traseira</td><td>Monoamortecedor Marzocchi, curso 170 mm</td><td>Monoamortecedor Showa, curso 230 mm</td></tr>
+                        <tr><td>Freio dianteiro</td><td colspan="2">Duplo disco flutuante de 320 mm, pinças Brembo Stylema monobloco</td></tr>
+                        <tr><td>Freio traseiro</td><td colspan="2">Disco único de 255 mm, pinça deslizante de 1 pistão</td></tr>
+                        <tr><td>Rodas</td><td>Liga fundida: 19"/17"</td><td>Raíadas tubeless: 21"/17"</td></tr>
+                        <tr><td>Pneus</td><td>Metzeler Tourance Next</td><td>Bridgestone Battlax Adventure</td></tr>
+                    </table>
+
+                    <!-- DIMENSÕES E PESO -->
+                    <h3>📏 DIMENSÕES E PESO</h3>
+                    <table class="specs-table">
+                        <tr><th>Especificação</th><th>GT / GT Pro</th><th>Rally Pro</th></tr>
+                        <tr><td>Comprimento total</td><td>2.305 mm</td><td>-</td></tr>
+                        <tr><td>Largura</td><td>930 mm</td><td>935 mm</td></tr>
+                        <tr><td>Altura</td><td>1.410 - 1.460 mm</td><td>1.452 - 1.502 mm</td></tr>
+                        <tr><td>Altura do assento</td><td>820 - 840 mm</td><td>860 - 880 mm</td></tr>
+                        <tr><td>Distância entre eixos</td><td>1.556 mm</td><td>1.551 mm</td></tr>
+                        <tr><td>Capacidade do tanque</td><td colspan="2">20 litros</td></tr>
+                        <tr><td>Peso</td><td>222 kg</td><td>228 kg</td></tr>
+                    </table>
+
+                    <!-- CONSUMO E DESEMPENHO -->
+                    <h3>⚡ CONSUMO E DESEMPENHO</h3>
+                    <table class="specs-table">
+                        <tr><th>Especificação</th><th>Detalhes</th></tr>
+                        <tr><td>Consumo médio</td><td>4,7 L/100 km</td></tr>
+                        <tr><td>Autonomia aproximada</td><td>~425 km</td></tr>
+                        <tr><td>Emissões de CO₂</td><td>108 g/km</td></tr>
+                    </table>
+
+                    <!-- OUTRAS CARACTERÍSTICAS -->
+                    <h3>🎯 OUTRAS CARACTERÍSTICAS</h3>
+                    <table class="specs-table">
+                        <tr><th>Especificação</th><th>Detalhes</th></tr>
+                        <tr><td>Painel</td><td>TFT colorido de 7" com conectividade My Triumph</td></tr>
+                        <tr><td>Iluminação</td><td>Full-LED</td></tr>
+                        <tr><td>Modos de pilotagem</td><td>GT Pro: 5 modos / Rally Pro: 6 modos</td></tr>
+                        <tr><td>Conforto</td><td>Punhos aquecidos, assento aquecido (GT Pro/Rally Pro)</td></tr>
+                    </table>
+
+                    <!-- CURIOSIDADES -->
+                    <h3>💡 CURIOSIDADES</h3>
+                    <table class="specs-table">
+                        <tr><td colspan="2"><strong>Versões disponíveis:</strong> GT/GT Pro (asfalto) e Rally Pro (off-road)</td></tr>
+                        <tr><td colspan="2"><strong>Preços aproximados:</strong> GT Pro a partir de R$ 81.690,00 | Rally Pro a partir de R$ 85.690,00</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Coluna 3: Imagens Tiger 900 -->
+            <div class="images-column">
+                <div class="image-box">
+                    <img src="imgs/modelos/tiger-photo.jpg" alt="Tiger 900 - Foto 1" class="tiger-image">
+                </div>
+                <div class="image-box">
+                    <img src="imgs/modelos/tiger-photo2.jpg" alt="Tiger 900 - Foto 2" class="tiger-image">
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer vermelho com logo centralizada -->
+    <footer class="footer">
+        <div class="footer-content">
+            <img src="imgs/logo.svg" alt="Logo" class="footer-logo">
+        </div>
+    </footer>
+</body>
+</html>
